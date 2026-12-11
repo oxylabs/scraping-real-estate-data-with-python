@@ -10,9 +10,30 @@
   <a href="https://www.youtube.com/@oxylabs"><img src="https://img.shields.io/badge/%E2%96%B6%EF%B8%8F_YouTube-FF0000?style=for-the-badge" alt="YouTube"></a>
 </p>
 
-Here's the process of collecting public property data from [Redfin](https://www.redfin.com/) with the help of Oxylabs [Web Scraper API](https://oxylabs.io/products/scraper-api/web?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877) and Python. You can scrape real estate data like prices, sizes, number of beds and baths available, and addresses, increasing the likelihood of finding a good deal or understanding the market better. To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment. To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment. 
+Here's the process of collecting public property data from [Redfin](https://www.redfin.com/) with Python and Oxylabs' Web Scraper API. You can collect real estate data such as prices, sizes, the number of beds and baths available, and addresses — enough to spot a good deal or read the market properly. New projects should start with [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877), which covers the same ground.
 
 For the full guide, check our [blog post](https://oxylabs.io/blog/scraping-real-estate-data?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877).
+
+- [What is real estate data scraping?](#what-is-real-estate-data-scraping)
+- [Practical use cases](#practical-use-cases)
+- [Why choose Oxylabs?](#why-choose-oxylabs)
+- [FAQ](#faq)
+- [Learn more](#learn-more)
+- [Contacts](#contacts)
+
+## What is real estate data scraping?
+
+Real estate data scraping is the automated collection of public property listings — asking
+price, size, bed and bath counts, address and listing status — from portals such as
+[Redfin](https://www.redfin.com/), so the data can be analysed as a table instead of read one
+page at a time.
+
+The hard part is not parsing; it is fetching. Property portals render much of a listing with
+JavaScript and serve different content by location. This guide uses Oxylabs' Web Scraper API to
+do the fetching — one POST request returns the rendered HTML — and then Beautiful Soup and
+pandas to turn it into a CSV.
+
+> **About this guide:** Web Scraper API is currently available to existing customers only — the documentation now lists it as *Web Scraper API (Classic)*. It is kept for customers who already use Web Scraper API. If you are new to Oxylabs, use [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877) and the [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877) instead.
 
 ## 1. Prepare environment
 
@@ -169,8 +190,57 @@ df.to_csv("real_estate_data.csv")
 
 ## Wrapping up
 
-Using Python and [Web Scraper API](https://oxylabs.io/products/scraper-api/web?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877) is a seamless way to automate real estate data collection processes required for insights into the real estate market. 
+Using Python and Web Scraper API is a seamless way to automate real estate data collection processes required for insights into the real estate market. 
 
-Please refer to our [technical documentation](https://developers.oxylabs.io/api-targets/real-estate?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877) for more on the API parameters and variables found in this tutorial.
+Please refer to our [technical documentation](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877) for more on the API parameters and variables found in this tutorial.
 
-If you have any questions, feel free to reach out by sending a message to support@oxylabs.io.
+## Practical use cases
+
+| Use case | What you collect |
+| --- | --- |
+| Market research | Asking prices across a city or postcode, sampled often enough to show movement |
+| Comparable analysis | Beds, baths, floor area and address for listings near a subject property |
+| Investment screening | Listings filtered by price per square foot, so outliers surface without manual review |
+| Inventory tracking | Which properties appear for an area and when they drop off, which is how time-on-market is measured |
+| Price change monitoring | The same listing sampled over time, to record reductions rather than just the current ask |
+| Valuation models | A structured history of listing attributes and prices to train or sanity-check a model |
+
+## Why choose Oxylabs?
+
+- **Access handled for you:** JavaScript rendering, proxy rotation and traffic challenges are the service's problem, not your code's.
+- **Built for scale:** the same infrastructure behind millions of daily requests, with a 195+ country proxy pool underneath.
+- **Output you can use:** Markdown, HTML, structured JSON or a screenshot, chosen per request.
+- **Pay for results, not attempts:** you are charged for successfully delivered results — see [pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877).
+- **Support around the clock:** 24/7 support, trusted by 15,000+ clients globally.
+
+To evaluate our products before purchasing, you may request a free trial by submitting an inquiry. Free trials are subject to approval and involve no upfront commitment.
+
+## FAQ
+
+### Is scraping real estate data legal?
+
+Collecting publicly available information is generally permissible, but the answer depends on the jurisdiction, the site's terms and whether any personal data is involved. Review the target's terms and take your own legal advice before running a collection at scale.
+
+### Why not just use `requests` directly?
+
+You can, and for a few pages it is fine. At volume the practical problems are rendering and access: listings are built client-side, and portals vary what they serve by region. The API handles the fetching layer so the code below is only about parsing.
+
+### How do I collect listings for a different city?
+
+Change the `url` in the payload to the portal's search URL for that area. The parsing code keys off the listing markup, not the location, so it carries over.
+
+### Can I get structured data instead of HTML?
+
+Yes. [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877) returns Markdown, HTML, structured JSON or a screenshot per request, which removes the parsing step entirely for many targets. See the [Web API documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877).
+
+## Learn more
+
+- [Web API](https://oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877) — the current product for new projects, and its [documentation](https://developers.oxylabs.io/products/web-api?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877)
+- [Scraping real estate data](https://oxylabs.io/blog/scraping-real-estate-data?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877) — the full write-up of this tutorial
+- [Web Scraper API documentation](https://developers.oxylabs.io/products/web-scraper-api?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877) — the API used in the code below
+- [Pricing](https://oxylabs.io/products/web-api/scrape/pricing?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877)
+- [Oxylabs documentation](https://developers.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877)
+
+## Contacts
+
+If you have questions or need support, reach out at [support@oxylabs.io](mailto:support@oxylabs.io), through live chat on the [Oxylabs Dashboard](https://dashboard.oxylabs.io/?utm_source=github&utm_medium=referral&utm_content=scraping-real-estate-data-with-python&groupid=877), or join our [Discord community](https://discord.gg/Pds3gBmKMH). You can also watch on [YouTube](https://www.youtube.com/@oxylabs) and follow Oxylabs on [GitHub](https://github.com/oxylabs). For enterprise inquiries, contact your dedicated account manager.
